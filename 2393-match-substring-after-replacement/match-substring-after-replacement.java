@@ -1,10 +1,13 @@
 class Solution {
-    public boolean matchReplacement(String s, String sub,char[][] mappings) {
+    public boolean matchReplacement(String s, String sub,
+                                    char[][] mappings) {
 
-        HashMap<Character, HashSet<Character>> map = new HashMap<>();
+        HashMap<Character, HashSet<Character>> map =
+            new HashMap<>();
 
         for (char[] pair : mappings) {
-            map.computeIfAbsent(pair[0], x -> new HashSet<>()).add(pair[1]);
+            map.computeIfAbsent(pair[0], x -> new HashSet<>())
+               .add(pair[1]);
         }
 
         int n = s.length();
