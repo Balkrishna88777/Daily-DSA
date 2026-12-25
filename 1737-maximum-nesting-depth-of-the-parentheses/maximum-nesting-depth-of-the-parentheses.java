@@ -1,18 +1,21 @@
 class Solution {
     public int maxDepth(String s) {
-        int maxCounter = 0;
-        int counter = 0;
+        Stack<Character> st = new Stack<>();
+
+        int max = 0;
 
         for(int i=0; i<s.length(); i++){
             if(s.charAt(i) == '('){
-                counter++;
-                maxCounter = Math.max(maxCounter, counter);
+                st.push(s.charAt(i));
+                max = Math.max(st.size(),max);
             }
 
             if(s.charAt(i) == ')'){
-                counter--;
+                st.pop();
+
             }
-        }
-        return maxCounter;
+        }   
+        return max;
+        
     }
 }
